@@ -1,0 +1,26 @@
+
+<html>
+<head>
+  <title>Scan Absensi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+<div class="card">
+  <h2>Scan QR Karyawan</h2>
+  <div id="reader"></div>
+  <p id="msg"></p>
+</div>
+
+<script>
+function onScanSuccess(text) {
+  fetch('/absen', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:text})
+  }).then(r=>r.text()).then(t=>document.getElementById('msg').innerText=t);
+}
+new Html5QrcodeScanner("reader",{fps:10,qrbox:250}).render(onScanSuccess);
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h2>📊 Dashboard Absensi</h2>
+      <a href="/export" class="btn">⬇ Export Excel</a>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Karyawan</th>
+            <th>Tanggal</th>
+            <th>Jam</th>
+            <th>Shift</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="dataAbsensi">
+          <!-- Data akan diisi dari server -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+fetch('/data-absensi')
+  .then(res => res.json())
+  .then(data => {
+    const tbody = document.getElementById('dataAbsensi');
+    data.forEach(d => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${d.id_karyawan}</td>
+          <td>${d.tanggal}</td>
+          <td>${d.jam}</td>
+          <td>${d.shift}</td>
+          <td class="${d.status === 'TELAT' ? 'telat' : 'tepat'}">
+            ${d.status}
+          </td>
+        </tr>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
